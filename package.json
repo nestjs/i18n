@@ -105,6 +105,7 @@
   "lint-staged": {
     "**/*.{ts,json}": []
   },
+  "homepage": "https://docs.nestjs.com/application/i18n",
   "repository": {
     "type": "git",
     "url": "https://github.com/nestjs/i18n"
