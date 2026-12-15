@@ -104,6 +104,17 @@ describe('MultiSourceI18nLoader', () => {
     expect(result).toEqual({ en: { a: '1', b: '2', c: '3' } });
   });
 
+  it('merges a locale spelled in another case into the earlier spelling', async () => {
+    const result = await multi(
+      { en: { a: '1' }, 'pt-BR': { a: '1', b: '1' } },
+      { 'pt-br': { b: '2', c: '2' } },
+    ).load();
+    expect(result).toEqual({
+      en: { a: '1' },
+      'pt-BR': { a: '1', b: '2', c: '2' },
+    });
+  });
+
   it('does not mutate the catalogs returned by the loaders', async () => {
     const first: I18nCatalogs = { en: { a: { x: '1' } } };
     const second: I18nCatalogs = { en: { a: { y: '2' } } };
