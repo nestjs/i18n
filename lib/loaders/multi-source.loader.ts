@@ -97,12 +97,24 @@ function mergeI18nCatalogs(...catalogsList: I18nCatalogs[]): I18nCatalogs {
   const result: I18nCatalogs = {};
 
   for (const catalogs of catalogsList) {
+    // Locale tags are case-insensitive: `pt-br` of a later loader is merged
+    // into the `pt-BR` of an earlier one, unless that exact spelling exists.
+    const earlier = new Map<string, string>();
+    for (const locale of Object.keys(result)) {
+      if (!earlier.has(locale.toLowerCase())) {
+        earlier.set(locale.toLowerCase(), locale);
+      }
+    }
+
     for (const locale of Object.keys(catalogs)) {
+      const target = hasOwn(result, locale)
+        ? locale
+        : (earlier.get(locale.toLowerCase()) ?? locale);
       setOwn(
         result,
-        locale,
+        target,
         mergeSingleCatalog(
-          hasOwn(result, locale) ? result[locale] : {},
+          hasOwn(result, target) ? result[target] : {},
           catalogs[locale],
         ),
       );
