@@ -1,6 +1,6 @@
 {
   "name": "@nestjs/i18n",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Internationalization for NestJS: translate responses, errors, validation messages and GraphQL fields per request, and format dates and prices.",
   "keywords": [
     "nestjs",
